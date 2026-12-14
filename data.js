@@ -11,12 +11,12 @@ window.JEMNA_PAUZA_DATA = {
     phoneHref: "+420702961365",
     whatsappHref: "https://wa.me/420702961365?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20dotaz%20k%20rezervaci%20v%20Jemn%C3%A9%20pauze.",
     // Po nastavení Seznam Email Profi změň na "kamca@jemnapauza.cz" nebo "info@jemnapauza.cz"
-    email: "kamilaponcova@seznam.cz",
+    email: "info@jemnapauza.cz",
     instagramHandle: "@jemna.pauza",
     instagramUrl: "https://www.instagram.com/jemna.pauza/",
     voucherUrl: "https://www.doprej.cz/", // TODO: doplnit přesný odkaz na poukaz na Dopřej
-    operatorName: "Kamila Poncová", // TODO: ověřit přesný název dle ŽR
-    ico: "DOPLNIT_ICO", // TODO: doplnit IČO před spuštěním na main
+    operatorName: "Kamila Karešová", // TODO: ověřit přesný název dle ŽR
+    ico: "29495351", // TODO: doplnit IČO před spuštěním na main
     legalNote: "Čistě relaxační, ne-sexuální péče. Vaše soukromí a osobní hranice mají vždy přednost."
   },
 
@@ -31,7 +31,7 @@ window.JEMNA_PAUZA_DATA = {
       parking: "Parkování zdarma přímo v ulici v bezprostřední blízkosti salonu.",
       access: "Klidná ulice v Horním Růžodolu, přesné pokyny dostanete v potvrzení rezervace.",
       priceNote: "Ceny platí pro salon Liberec. Platba hotově nebo okamžitým QR kódem na místě.",
-      reservioUrl: "#DOPLNIT-RESERVIO-LIBEREC", // TODO: vložit přímý odkaz na Reservio Liberec
+      reservioUrl: "https://jemna-pauza.reservio.com/", // TODO: vložit přímý odkaz na Reservio Liberec
       mapUrl: "https://maps.google.com/?q=Jeron%C3%BDmova+569%2F22A,+460+07+Liberec"
     },
     praha: {
@@ -40,11 +40,11 @@ window.JEMNA_PAUZA_DATA = {
       district: "Praha",
       title: "Salon Praha",
       street: "V Benátkách 1751/4",
-      cityZip: "150 00 Praha", // TODO: ověřit přesné PSČ a městskou část
+      cityZip: "149 00 Praha 4 - Chodov", // TODO: ověřit přesné PSČ a městskou část
       parking: "Bezplatné parkování v bezprostřední blízkosti.",
       access: "Vstup společnou brankou se školkou, druhý vchod vedle ředitelny mateřské školy.",
       priceNote: "Pražské termíny rezervujete přes pražské Reservio nebo telefonicky s Kamilou.",
-      reservioUrl: "#DOPLNIT-RESERVIO-PRAHA", // TODO: vložit přímý odkaz na Reservio Praha
+      reservioUrl: "https://jemna-pauza-praha.reservio.com/", // TODO: vložit přímý odkaz na Reservio Praha
       mapUrl: "https://maps.google.com/?q=V+Ben%C3%A1tk%C3%A1ch+1751%2F4,+Praha"
     }
   },
