@@ -10,13 +10,12 @@ window.JEMNA_PAUZA_DATA = {
     phoneDisplay: "702 961 365",
     phoneHref: "+420702961365",
     whatsappHref: "https://wa.me/420702961365?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20dotaz%20k%20rezervaci%20v%20Jemn%C3%A9%20pauze.",
-    // Po nastavení Seznam Email Profi změň na "kamca@jemnapauza.cz" nebo "info@jemnapauza.cz"
     email: "info@jemnapauza.cz",
     instagramHandle: "@jemna.pauza",
     instagramUrl: "https://www.instagram.com/jemna.pauza/",
     voucherUrl: "https://www.doprej.cz/", // TODO: doplnit přesný odkaz na poukaz na Dopřej
-    operatorName: "Kamila Karešová", // TODO: ověřit přesný název dle ŽR
-    ico: "29495351", // TODO: doplnit IČO před spuštěním na main
+    operatorName: "Kamila Karešová",
+    ico: "29495351",
     legalNote: "Čistě relaxační, ne-sexuální péče. Vaše soukromí a osobní hranice mají vždy přednost."
   },
 
@@ -31,8 +30,8 @@ window.JEMNA_PAUZA_DATA = {
       parking: "Parkování zdarma přímo v ulici v bezprostřední blízkosti salonu.",
       access: "Klidná ulice v Horním Růžodolu, přesné pokyny dostanete v potvrzení rezervace.",
       priceNote: "Ceny platí pro salon Liberec. Platba hotově nebo okamžitým QR kódem na místě.",
-      reservioUrl: "https://jemna-pauza.reservio.com/", // TODO: vložit přímý odkaz na Reservio Liberec
-      mapUrl: "https://maps.google.com/?q=Jeron%C3%BDmova+569%2F22A,+460+07+Liberec"
+      reservioUrl: "https://jemna-pauza.reservio.com/",
+      mapUrl: "https://www.google.com/maps/place/Jemn%C3%A1+Pauza/@50.75404,15.0463599,716m/data=!3m2!1e3!4b1!4m6!3m5!1s0x4709370abcad9575:0x4ed2b27c34371d56!8m2!3d50.75404!4d15.0489348!16s%2Fg%2F11nr5m13sd?entry=ttu"
     },
     praha: {
       id: "praha",
@@ -40,11 +39,11 @@ window.JEMNA_PAUZA_DATA = {
       district: "Praha",
       title: "Salon Praha",
       street: "V Benátkách 1751/4",
-      cityZip: "149 00 Praha 4 - Chodov", // TODO: ověřit přesné PSČ a městskou část
+      cityZip: "149 00 Praha 4 - Chodov",
       parking: "Bezplatné parkování v bezprostřední blízkosti.",
       access: "Vstup společnou brankou se školkou, druhý vchod vedle ředitelny mateřské školy.",
       priceNote: "Pražské termíny rezervujete přes pražské Reservio nebo telefonicky s Kamilou.",
-      reservioUrl: "https://jemna-pauza-praha.reservio.com/", // TODO: vložit přímý odkaz na Reservio Praha
+      reservioUrl: "https://jemna-pauza-praha.reservio.com/",
       mapUrl: "https://maps.google.com/?q=V+Ben%C3%A1tk%C3%A1ch+1751%2F4,+Praha"
     }
   },
@@ -220,19 +219,19 @@ window.JEMNA_PAUZA_DATA = {
 
   reviews: [
     {
-      quote: "Odcházela jsem s úplně čistou hlavou a tu noc jsem spala líp než za poslední měsíce. Je znát, že nad tím Kamila opravdu přemýšlí a i pomůcky má skvěle vyladěné.",
-      author: "Klientka · Liberec",
-      source: "Ověřené hodnocení"
+      quote: "Neobvyklá technika pro celkový relax a uvolnění, která dobývá Česko! Pokud potřebujete po náročném dni vypnout a nechat se unášet na vlně relaxu pomocí škrabkání, lechtání, pírek atd., určitě doporučuji. Útulný salon s intimní atmosférou a milou paní masérkou. Pozor, můžou na to i lechtiví lidé jako já.",
+      author: "Kristina A.",
+      source: "Google Mapy · Liberec"
     },
     {
-      quote: "Bál jsem se, jestli to pro chlapa nebude divné, ale usnul jsem asi po deseti minutách. Kombinace masáže šíje a následného škrabkání je naprostý strop.",
-      author: "Klient · Liberec",
-      source: "Ověřené hodnocení"
+      quote: "Nejlepší relax. Škrabkání zad je přesně to, co jsem potřebovala, a odcházela jsem úplně uvolněná, jako bych měla o pár kilo méně starostí. Kamča má skvělý cit pro tlak i tempo, takže se člověk může úplně vypnout a jen si to užívat. Prostředí je klidné a příjemné, nikam se nespěchá. Kamča je milá, pohodová a je znát, že ji to baví a že to myslí vážně.",
+      author: "Sofie W.",
+      source: "Google Mapy · Liberec"
     },
     {
-      quote: "Konečně péče, kde nemusím nic řešit ani si povídat, když nechci. Čisté prostředí, naprostý respekt k hranicím a pocit, že čas se na hodinu zastavil.",
-      author: "Klientka · Praha",
-      source: "Ověřené hodnocení"
+      quote: "Celá procedura probíhala v klidné atmosféře za doprovodu relaxační hudby. Kamila používá pro šimrání a škrabkání různé nástroje, některé si sama upravila. Dokonce jsem po návštěvě spala lépe než obvykle a ráno se probudila nečekaně svěží.",
+      author: "Jana",
+      source: "Ověřená recenze · Slevomat"
     }
   ],
 
