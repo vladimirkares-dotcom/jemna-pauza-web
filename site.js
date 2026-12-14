@@ -1,1 +1,234 @@
-(()=>{'use strict';const services=JSON.parse(document.querySelector('#service-catalog').textContent);const byName=Object.fromEntries(services.map(x=>[x.name,x]));let salon='Liberec',service='Reset';const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!reduce&&'IntersectionObserver'in window){document.documentElement.classList.add('motion-ready');const observer=new IntersectionObserver(items=>items.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');observer.unobserve(x.target)}}),{threshold:.06});document.querySelectorAll('.section').forEach(x=>{x.classList.add('reveal');observer.observe(x)})}let queued=false;addEventListener('scroll',()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;document.querySelector('.scroll-progress').style.width=(max>0?scrollY/max*100:0)+'%';queued=false})},{passive:true});function render(){const item=byName[service];document.querySelectorAll('[data-salon]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.salon===salon)));document.querySelector('#booking-service').value=service;document.querySelector('#selection-title').textContent=item.name+' · '+item.duration+' minut';document.querySelector('#selection-location').textContent=salon==='Liberec'?'Liberec — Jeronýmova 569/22A, 460 07 Liberec-Horní Růžodol':'Praha — V Benátkách 1751/4';const link=document.querySelector('#booking-email'),note=document.querySelector('#booking-explanation');link.target='_blank';link.rel='noopener noreferrer';if(salon==='Praha'){link.href='https://jemna-pauza-praha.reservio.com/services';link.textContent='Otevřít pražské Reservio ↗';note.textContent='Otevře se vlastní Reservio pro Prahu. Vyberte službu a dostupný termín.'}else if(item.reservio){link.href=item.reservio;link.textContent='Vybrat termín v Liberci ↗';note.textContent='Přejdete na vybranou službu v Reserviu. Před potvrzením zkontrolujte cenu a pobočku.'}else{const body='Dobrý den, mám zájem o '+item.name+' ('+item.duration+' minut), salon Liberec. Prosím o volný termín a potvrzení ceny.';link.href='mailto:kamilaponcova@seznam.cz?subject='+encodeURIComponent('Dotaz na termín — '+item.name)+'&body='+encodeURIComponent(body);link.removeAttribute('target');link.textContent='Domluvit termín s Kamilou ↗';note.textContent='Tato služba zatím není ve veřejné liberecké nabídce Reservia. Otevře se e-mail s dotazem; rezervace platí až po potvrzení Kamilou.'}}document.querySelectorAll('[data-salon]').forEach(b=>b.addEventListener('click',()=>{salon=b.dataset.salon;render()}));document.querySelector('#booking-service').addEventListener('change',e=>{service=e.target.value;render()});document.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click',()=>{service=b.dataset.service;render()}));document.querySelectorAll('[data-city-link]').forEach(b=>b.addEventListener('click',()=>{salon=b.dataset.cityLink;render()}));document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('[data-category]').forEach(x=>x.hidden=b.dataset.filter!=='all'&&x.dataset.category!==b.dataset.filter)}));document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{service=b.dataset.mood;const item=byName[service];document.querySelectorAll('[data-mood]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('#mood-name').textContent=item.name;document.querySelector('#mood-time').textContent=item.duration+' minut pro sebe';document.querySelector('#mood-description').textContent=item.description;const cta=document.querySelector('#mood-cta');cta.dataset.service=service;cta.textContent='Vybrat salon a domluvit '+service+' ↗';render()}));render()})();
+(function () {
+  const data = window.JEMNA_PAUZA_DATA;
+  if (!data) return;
+
+  const state = {
+    city: "liberec",
+    filter: "featured",
+    selectedServiceId: "regenerace"
+  };
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.setTheme === theme);
+    });
+  }
+
+  function renderStaticSections() {
+    // Empatie
+    const empathyGrid = document.getElementById("empathy-grid");
+    empathyGrid.innerHTML = data.empathyPoints
+      .map(
+        (item) => `
+        <article class="card">
+          <h3>${item.title}</h3>
+          <p>${item.text}</p>
+        </article>`
+      )
+      .join("");
+
+    // Pomůcky
+    const toolsGrid = document.getElementById("tools-grid");
+    toolsGrid.innerHTML = data.sensoryTools
+      .map(
+        (tool) => `
+        <article class="card">
+          <span class="card-tag">${tool.tag}</span>
+          <h3>${tool.title}</h3>
+          <p>${tool.text}</p>
+        </article>`
+      )
+      .join("");
+
+    // Kroky rituálu
+    const ritualSteps = document.getElementById("ritual-steps");
+    ritualSteps.innerHTML = data.ritualSteps
+      .map(
+        (step) => `
+        <div>
+          <div class="ritual-num">${step.num}</div>
+          <h3>${step.title}</h3>
+          <p>${step.text}</p>
+        </div>`
+      )
+      .join("");
+
+    // O mně
+    const aboutContent = document.getElementById("about-content");
+    aboutContent.innerHTML = `
+      <p class="eyebrow">${data.about.eyebrow}</p>
+      <h2>${data.about.name}</h2>
+      <p class="about-role">${data.about.role}</p>
+      ${data.about.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+      <ul class="about-list">
+        ${data.about.highlights.map((h) => `<li>${h}</li>`).join("")}
+      </ul>
+    `;
+
+    // Recenze
+    const reviewsGrid = document.getElementById("reviews-grid");
+    reviewsGrid.innerHTML = data.reviews
+      .map(
+        (r) => `
+        <article class="card">
+          <p class="review-quote">„${r.quote}“</p>
+          <div class="review-author">${r.author} · ${r.source}</div>
+        </article>`
+      )
+      .join("");
+
+    // Poukaz
+    const voucherLink = document.getElementById("voucher-link");
+    voucherLink.href = data.brand.voucherUrl;
+
+    // FAQ
+    const faqList = document.getElementById("faq-list");
+    faqList.innerHTML = data.faqs
+      .map(
+        (item, idx) => `
+        <details class="faq-item"${idx === 0 ? " open" : ""}>
+          <summary>${item.q}</summary>
+          <p>${item.a}</p>
+        </details>`
+      )
+      .join("");
+
+    // Salony
+    const locationsGrid = document.getElementById("locations-grid");
+    locationsGrid.innerHTML = Object.values(data.locations)
+      .map(
+        (loc) => `
+        <article class="location-card">
+          <div>
+            <p class="eyebrow">${loc.district}</p>
+            <h3>${loc.title}</h3>
+            <p><strong>${loc.street}</strong><br>${loc.cityZip}</p>
+            <p>${loc.parking}</p>
+            <p>${loc.access}</p>
+          </div>
+          <div class="location-links">
+            <a href="${loc.reservioUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Rezervovat (${loc.name}) ↗</a>
+            <a href="${loc.mapUrl}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Google Mapy ↗</a>
+          </div>
+        </article>`
+      )
+      .join("");
+
+    // Kontakty & patička
+    const phoneEl = document.getElementById("contact-phone");
+    phoneEl.href = `tel:${data.brand.phoneHref}`;
+    phoneEl.textContent = `Telefon: ${data.brand.phoneDisplay}`;
+
+    const waEl = document.getElementById("contact-wa");
+    waEl.href = data.brand.whatsappHref;
+
+    const emailEl = document.getElementById("contact-email");
+    emailEl.href = `mailto:${data.brand.email}`;
+    emailEl.textContent = data.brand.email;
+
+    const igEl = document.getElementById("contact-ig");
+    igEl.href = data.brand.instagramUrl;
+    igEl.textContent = `Instagram ${data.brand.instagramHandle} ↗`;
+
+    document.getElementById("footer-legal").textContent = data.brand.legalNote;
+    document.getElementById("footer-operator").textContent =
+      `Provozovatel: ${data.brand.operatorName} · IČO: ${data.brand.ico}`;
+  }
+
+  function renderServices() {
+    const grid = document.getElementById("services-grid");
+    const filtered = data.services.filter((s) => {
+      if (state.filter === "all") return true;
+      if (state.filter === "featured") return s.featured;
+      return s.category === state.filter;
+    });
+
+    grid.innerHTML = filtered
+      .map((s) => {
+        const isSelected = s.id === state.selectedServiceId;
+        return `
+          <article class="service-card ${isSelected ? "is-selected" : ""}">
+            <div>
+              <div class="service-top">
+                <h3>${s.name}</h3>
+                ${s.badge ? `<span class="card-tag">${s.badge}</span>` : ""}
+              </div>
+              <p>${s.description}</p>
+            </div>
+            <div>
+              <div class="service-meta">
+                <span class="service-duration">${s.duration}</span>
+                <span class="service-price">${s.price}</span>
+              </div>
+              <button type="button" class="btn ${isSelected ? "btn-primary" : "btn-ghost"} btn-sm" style="width:100%; margin-top:0.85rem;" data-select-service="${s.id}">
+                ${isSelected ? "Vybráno k rezervaci ✓" : "Vybrat tuto pauzu"}
+              </button>
+            </div>
+          </article>`;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-select-service]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.selectedServiceId = btn.dataset.selectService;
+        renderServices();
+        updateBookingBar();
+      });
+    });
+  }
+
+  function updateBookingBar() {
+    const loc = data.locations[state.city];
+    const svc = data.services.find((s) => s.id === state.selectedServiceId) || data.services[0];
+
+    document.getElementById("selected-service-title").textContent =
+      `${svc.name} · ${svc.duration} (${svc.price})`;
+    document.getElementById("selected-location-detail").textContent =
+      `${loc.title} — ${loc.street}, ${loc.cityZip} · ${loc.priceNote}`;
+
+    const reservioBtn = document.getElementById("book-reservio-btn");
+    reservioBtn.href = loc.reservioUrl;
+    reservioBtn.textContent = `Rezervovat v ${loc.name === "Liberec" ? "Liberci" : "Praze"} ↗`;
+
+    document.getElementById("book-wa-btn").href = data.brand.whatsappHref;
+    document.getElementById("book-call-btn").href = `tel:${data.brand.phoneHref}`;
+    document.getElementById("book-call-btn").textContent = data.brand.phoneDisplay;
+  }
+
+  function bindControls() {
+    document.querySelectorAll("[data-city-select]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.city = btn.dataset.citySelect;
+        document.querySelectorAll("[data-city-select]").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.citySelect === state.city);
+        });
+        updateBookingBar();
+      });
+    });
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.filter === state.filter);
+        });
+        renderServices();
+      });
+    });
+
+    const previewBar = document.getElementById("theme-preview-bar");
+    if (data.showThemePreviewBar && previewBar) {
+      previewBar.hidden = false;
+      previewBar.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => setTheme(btn.dataset.setTheme));
+      });
+    }
+  }
+
+  setTheme(data.defaultTheme || "light");
+  renderStaticSections();
+  renderServices();
+  updateBookingBar();
+  bindControls();
+})();
