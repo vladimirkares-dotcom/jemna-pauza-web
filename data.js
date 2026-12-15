@@ -71,7 +71,7 @@ window.JEMNA_PAUZA_DATA = {
     {
       tag: "Dotek prstů",
       title: "Konečky nehtů & pomalé tahy",
-      text: "Plynulé, vědomé přejíždění po zádech, šíji, pažích a nohách. Přítlak vždy ladíme přesně podle vaší citlivosti."
+      text: "Plynulé, vědomé přejíždění po zádech, šíji, pažích, ale i nohách. Tlak a místo vždy určuji podle vaší citlivosti."
     },
     {
       tag: "Jemné štětce",
@@ -80,7 +80,7 @@ window.JEMNA_PAUZA_DATA = {
     },
     {
       tag: "Uvolnění hlavy",
-      title: "Hřebínky & masážní pavouk",
+      title: "Hřebínky & hrabičky",
       text: "Pomalé pročesávání vlasů a jemná stimulace pokožky hlavy a spánků — ideální, když máte plnou hlavu starostí."
     },
     {
